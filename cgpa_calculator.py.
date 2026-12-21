@@ -1,0 +1,33 @@
+print("Student CGPA Calculator")
+
+grades = {
+    "A": 5,
+    "B": 4,
+    "C": 3,
+    "D": 2,
+    "E": 1,
+    "F": 0
+}
+
+total_units = 0
+total_points = 0
+
+courses = int(input("Number of courses: "))
+
+for i in range(courses):
+    print(f"\nCourse {i + 1}")
+    units = int(input("Credit units: "))
+    grade = input("Grade: ").upper()
+
+    if grade not in grades or units <= 0:
+        print("Invalid entry.")
+        continue
+
+    total_units += units
+    total_points += units * grades[grade]
+
+if total_units > 0:
+    cgpa = total_points / total_units
+    print(f"\nGrade Point Average: {cgpa:.2f}/5.00")
+else:
+    print("No valid courses entered.")
